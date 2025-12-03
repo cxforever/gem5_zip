@@ -1,0 +1,7 @@
+Import("*")
+
+SimObject("Datacontroller.py", sim_objects=["DataController"])
+
+Source("data_controller.cc")
+
+DebugFlag("DataController")

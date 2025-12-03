@@ -1,0 +1,1068 @@
+gem5 Simulator System.  https://www.gem5.org
+gem5 is copyrighted software; use the --copyright option for details.
+
+gem5 version 25.0.0.0
+gem5 compiled Nov 21 2025 11:05:46
+gem5 started Nov 21 2025 13:49:01
+gem5 executing on gemm5-VMware-Virtual-Platform, pid 423719
+command line: build/X86/gem5.opt -re --debug-flags=ZipObject,DataController,AddrRanges,PortTrace configs/zip_jianmo/Dc/dc.py
+
+Global frequency set at 1000000000000 ticks per second
+      0: system.physmem: Creating backing store for range [0:0x20000000] with size 536870912
+      0: system.physmem: Mapping memory system.mem_ctrl_bus.dram to backing store
+      0: system.dc: Constructed DataController: inputLat=1 outputLat=1 packetDataSize=16 bytes
+Input buffer: <bad format>u entries, Output buffer A: <bad format>u entries, Output buffer B: <bad format>u entries
+      0: system.membus: Received range change from cpu_side_ports system.cpu.interrupts.int_responder
+      0: system.membus: Adding range [0xa000000000000000:0xa000000000001000] for id 1
+      0: system.membus: Received range change from cpu_side_ports system.cpu.interrupts.pio
+      0: system.membus: Adding range [0x2000000000000000:0x2000000000001000] for id 0
+      0: system.membus: Received range change from cpu_side_ports system.dc.input_port
+      0: system.membus: Adding range [0x21000000:0x22000000] for id 3
+      0: system.dc: DataController initialized, addrRange [0x21000000 - 0x22000000]
+      0: system.membus: Received range change from cpu_side_ports system.mem_ctrl_bus.port
+      0: system.membus: Got address ranges from all responders
+      0: system.membus: Adding range [0:0x20000000] for id 2
+      0: system.membus: Aggregating address ranges
+      0: system.membus: -- Adding range [0:0x20000000]
+      0: system.membus: -- Adding range [0x21000000:0x22000000]
+      0: system.membus: -- Adding range [0x2000000000000000:0x2000000000001000]
+      0: system.membus: -- Adding range [0xa000000000000000:0xa000000000001000]
+=== ZipObject Address Mapping ===
+运行模拟...
+Starting DataController test...
+DC base address: 0x21000000
+Sending 10x 128-bit data packets to DataController...
+Sending Packet 0:
+  Addr=0x0000000021000000
+  Data=0x99aabbccddeeff001122334455667788
+8707496000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000000:21000007] UC (size=8 addr=0x21000000)
+8707496000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 8707497000, inputBuffer size=<bad format>u/<bad format>u
+8707496000: system.dc: Scheduled nextInputEvent at 8707497000
+8707496000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000000:21000007] UC
+8707497000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000000:21000007] UC
+8707497000: system.dc: processNextInputEvent at tick 8707497000
+8707497000: system.dc: Processing TaskItem: addr=0x21000000 size=<bad format>u
+8707497000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 8707498000
+8707497000: system.dc: scheduleNextOutputEvent: when=8707498000, actual=8707498000, curTick=8707497000
+8707497000: system.dc: Scheduled nextOutputEvent at 8707498000
+8707498000: system.dc: === ENTER processNextOutputEvent at 8707498000 ===
+8707498000: system.dc: Output buffers: A(size=<bad format>u, ready=8707498000), B(size=<bad format>u, ready=8707498000)
+8707498000: system.dc: Output ports blocked: A=0, B=0
+8707498000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+8707498000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000000:21000007]
+8707498000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000000:21000007]
+8707498000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000000 cmd=WriteReq
+8707498000: system.zipobj: [PortA] Write request received, data discarded
+8707498000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000000:21000007]
+8707498000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000000:21000007]
+8707498000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000000:21000007]
+8707498000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000000 cmd=WriteReq
+8707498000: system.zipobj: [PortB] Data size: expected=16, actual=8
+8707498000: system.zipobj: [PortB] Creating TaskItem: offset=0, data_size=8
+8707498000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 8707500000, size now: 1
+8707498000: system.zipobj: [ScheduleInput] Scheduling event at tick 8707500000, current=8707498000
+8707498000: system.zipobj: [ScheduleInput] Aligned to tick 8707500000
+8707498000: system.zipobj: [ScheduleInput] Event scheduled successfully
+8707498000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000000:21000007]
+8707500000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000000:21000007]
+8707500000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000000:21000007] (dropping response)
+8707500000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 8707500000
+8707500000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+8707500000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+8707500000: system.zipobj: [ProcessInput] Creating DMA: offset=0, dest=0x10000000, size=8
+8707500000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 8707502000
+8707500000: system.zipobj: [ScheduleOutput] Event scheduled at tick 8707502000
+8707500000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000000:21000007]
+8707500000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000000:21000007] (dropping response)
+8707502000: system.zipobj: === ENTER ProcessOutput at 8707502000 ===
+8707502000: system.zipobj: OutputBuffer: size=1, firstReady=8707502000, hasReady=1
+8707502000: system.zipobj: OutputPort blocked: 0
+8707502000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 8707502000
+8707502000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+8707502000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000000:10000007]
+8707502000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000000:10000007]
+8707502000: system.zipobj.output_port: [OutputPort] send succeeded
+8707523000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000000:10000007]
+8707523000: system.zipobj: [DMA RESP] WriteResp [10000000:10000007]
+8707605000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000008:2100000f] UC (size=8 addr=0x21000008)
+8707605000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 8707606000, inputBuffer size=<bad format>u/<bad format>u
+8707605000: system.dc: Scheduled nextInputEvent at 8707606000
+8707605000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000008:2100000f] UC
+8707606000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000008:2100000f] UC
+8707606000: system.dc: processNextInputEvent at tick 8707606000
+8707606000: system.dc: Processing TaskItem: addr=0x21000008 size=<bad format>u
+8707606000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 8707607000
+8707606000: system.dc: scheduleNextOutputEvent: when=8707607000, actual=8707607000, curTick=8707606000
+8707606000: system.dc: Scheduled nextOutputEvent at 8707607000
+8707607000: system.dc: === ENTER processNextOutputEvent at 8707607000 ===
+8707607000: system.dc: Output buffers: A(size=<bad format>u, ready=8707607000), B(size=<bad format>u, ready=8707607000)
+8707607000: system.dc: Output ports blocked: A=0, B=0
+8707607000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+8707607000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000008:2100000f]
+8707607000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000008:2100000f]
+8707607000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000008 cmd=WriteReq
+8707607000: system.zipobj: [PortA] Write request received, data discarded
+8707607000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000008:2100000f]
+8707607000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000008:2100000f]
+8707607000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000008:2100000f]
+8707607000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000008 cmd=WriteReq
+8707607000: system.zipobj: [PortB] Data size: expected=16, actual=8
+8707607000: system.zipobj: [PortB] Creating TaskItem: offset=0x8, data_size=8
+8707607000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 8707609000, size now: 1
+8707607000: system.zipobj: [ScheduleInput] Scheduling event at tick 8707609000, current=8707607000
+8707607000: system.zipobj: [ScheduleInput] Aligned to tick 8707609000
+8707607000: system.zipobj: [ScheduleInput] Event scheduled successfully
+8707607000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000008:2100000f]
+8707609000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000008:2100000f]
+8707609000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000008:2100000f] (dropping response)
+8707609000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 8707609000
+8707609000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+8707609000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+8707609000: system.zipobj: [ProcessInput] Creating DMA: offset=0x8, dest=0x10000008, size=8
+8707609000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 8707611000
+8707609000: system.zipobj: [ScheduleOutput] Event scheduled at tick 8707611000
+8707609000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000008:2100000f]
+8707609000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000008:2100000f] (dropping response)
+8707611000: system.zipobj: === ENTER ProcessOutput at 8707611000 ===
+8707611000: system.zipobj: OutputBuffer: size=1, firstReady=8707611000, hasReady=1
+8707611000: system.zipobj: OutputPort blocked: 0
+8707611000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 8707611000
+8707611000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+8707611000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000008:1000000f]
+8707611000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000008:1000000f]
+8707611000: system.zipobj.output_port: [OutputPort] send succeeded
+8707632000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000008:1000000f]
+8707632000: system.zipobj: [DMA RESP] WriteResp [10000008:1000000f]
+Waiting for packet 0 processing...
+Packet 0 completed.
+Sending Packet 1:
+  Addr=0x0000000021000010
+  Data=0xaabbccddeeff00112233445566778899
+11070837000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000010:21000017] UC (size=8 addr=0x21000010)
+11070837000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 11070838000, inputBuffer size=<bad format>u/<bad format>u
+11070837000: system.dc: Scheduled nextInputEvent at 11070838000
+11070837000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000010:21000017] UC
+11070838000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000010:21000017] UC
+11070838000: system.dc: processNextInputEvent at tick 11070838000
+11070838000: system.dc: Processing TaskItem: addr=0x21000010 size=<bad format>u
+11070838000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 11070839000
+11070838000: system.dc: scheduleNextOutputEvent: when=11070839000, actual=11070839000, curTick=11070838000
+11070838000: system.dc: Scheduled nextOutputEvent at 11070839000
+11070839000: system.dc: === ENTER processNextOutputEvent at 11070839000 ===
+11070839000: system.dc: Output buffers: A(size=<bad format>u, ready=11070839000), B(size=<bad format>u, ready=11070839000)
+11070839000: system.dc: Output ports blocked: A=0, B=0
+11070839000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+11070839000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000010:21000017]
+11070839000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000010:21000017]
+11070839000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000010 cmd=WriteReq
+11070839000: system.zipobj: [PortA] Write request received, data discarded
+11070839000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000010:21000017]
+11070839000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000010:21000017]
+11070839000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000010:21000017]
+11070839000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000010 cmd=WriteReq
+11070839000: system.zipobj: [PortB] Data size: expected=16, actual=8
+11070839000: system.zipobj: [PortB] Creating TaskItem: offset=0x10, data_size=8
+11070839000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 11070841000, size now: 1
+11070839000: system.zipobj: [ScheduleInput] Scheduling event at tick 11070841000, current=11070839000
+11070839000: system.zipobj: [ScheduleInput] Aligned to tick 11070841000
+11070839000: system.zipobj: [ScheduleInput] Event scheduled successfully
+11070839000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000010:21000017]
+11070841000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000010:21000017]
+11070841000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000010:21000017] (dropping response)
+11070841000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 11070841000
+11070841000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+11070841000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+11070841000: system.zipobj: [ProcessInput] Creating DMA: offset=0x10, dest=0x10000010, size=8
+11070841000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 11070843000
+11070841000: system.zipobj: [ScheduleOutput] Event scheduled at tick 11070843000
+11070841000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000010:21000017]
+11070841000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000010:21000017] (dropping response)
+11070843000: system.zipobj: === ENTER ProcessOutput at 11070843000 ===
+11070843000: system.zipobj: OutputBuffer: size=1, firstReady=11070843000, hasReady=1
+11070843000: system.zipobj: OutputPort blocked: 0
+11070843000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 11070843000
+11070843000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+11070843000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000010:10000017]
+11070843000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000010:10000017]
+11070843000: system.zipobj.output_port: [OutputPort] send succeeded
+11070864000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000010:10000017]
+11070864000: system.zipobj: [DMA RESP] WriteResp [10000010:10000017]
+11070946000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000018:2100001f] UC (size=8 addr=0x21000018)
+11070946000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 11070947000, inputBuffer size=<bad format>u/<bad format>u
+11070946000: system.dc: Scheduled nextInputEvent at 11070947000
+11070946000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000018:2100001f] UC
+11070947000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000018:2100001f] UC
+11070947000: system.dc: processNextInputEvent at tick 11070947000
+11070947000: system.dc: Processing TaskItem: addr=0x21000018 size=<bad format>u
+11070947000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 11070948000
+11070947000: system.dc: scheduleNextOutputEvent: when=11070948000, actual=11070948000, curTick=11070947000
+11070947000: system.dc: Scheduled nextOutputEvent at 11070948000
+11070948000: system.dc: === ENTER processNextOutputEvent at 11070948000 ===
+11070948000: system.dc: Output buffers: A(size=<bad format>u, ready=11070948000), B(size=<bad format>u, ready=11070948000)
+11070948000: system.dc: Output ports blocked: A=0, B=0
+11070948000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+11070948000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000018:2100001f]
+11070948000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000018:2100001f]
+11070948000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000018 cmd=WriteReq
+11070948000: system.zipobj: [PortA] Write request received, data discarded
+11070948000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000018:2100001f]
+11070948000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000018:2100001f]
+11070948000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000018:2100001f]
+11070948000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000018 cmd=WriteReq
+11070948000: system.zipobj: [PortB] Data size: expected=16, actual=8
+11070948000: system.zipobj: [PortB] Creating TaskItem: offset=0x18, data_size=8
+11070948000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 11070950000, size now: 1
+11070948000: system.zipobj: [ScheduleInput] Scheduling event at tick 11070950000, current=11070948000
+11070948000: system.zipobj: [ScheduleInput] Aligned to tick 11070950000
+11070948000: system.zipobj: [ScheduleInput] Event scheduled successfully
+11070948000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000018:2100001f]
+11070950000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000018:2100001f]
+11070950000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000018:2100001f] (dropping response)
+11070950000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 11070950000
+11070950000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+11070950000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+11070950000: system.zipobj: [ProcessInput] Creating DMA: offset=0x18, dest=0x10000018, size=8
+11070950000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 11070952000
+11070950000: system.zipobj: [ScheduleOutput] Event scheduled at tick 11070952000
+11070950000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000018:2100001f]
+11070950000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000018:2100001f] (dropping response)
+11070952000: system.zipobj: === ENTER ProcessOutput at 11070952000 ===
+11070952000: system.zipobj: OutputBuffer: size=1, firstReady=11070952000, hasReady=1
+11070952000: system.zipobj: OutputPort blocked: 0
+11070952000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 11070952000
+11070952000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+11070952000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000018:1000001f]
+11070952000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000018:1000001f]
+11070952000: system.zipobj.output_port: [OutputPort] send succeeded
+11070973000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000018:1000001f]
+11070973000: system.zipobj: [DMA RESP] WriteResp [10000018:1000001f]
+Waiting for packet 1 processing...
+Packet 1 completed.
+Sending Packet 2:
+  Addr=0x0000000021000020
+  Data=0xbbccddeeff00112233445566778899aa
+13435421000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000020:21000027] UC (size=8 addr=0x21000020)
+13435421000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 13435422000, inputBuffer size=<bad format>u/<bad format>u
+13435421000: system.dc: Scheduled nextInputEvent at 13435422000
+13435421000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000020:21000027] UC
+13435422000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000020:21000027] UC
+13435422000: system.dc: processNextInputEvent at tick 13435422000
+13435422000: system.dc: Processing TaskItem: addr=0x21000020 size=<bad format>u
+13435422000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 13435423000
+13435422000: system.dc: scheduleNextOutputEvent: when=13435423000, actual=13435423000, curTick=13435422000
+13435422000: system.dc: Scheduled nextOutputEvent at 13435423000
+13435423000: system.dc: === ENTER processNextOutputEvent at 13435423000 ===
+13435423000: system.dc: Output buffers: A(size=<bad format>u, ready=13435423000), B(size=<bad format>u, ready=13435423000)
+13435423000: system.dc: Output ports blocked: A=0, B=0
+13435423000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+13435423000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000020:21000027]
+13435423000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000020:21000027]
+13435423000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000020 cmd=WriteReq
+13435423000: system.zipobj: [PortA] Write request received, data discarded
+13435423000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000020:21000027]
+13435423000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000020:21000027]
+13435423000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000020:21000027]
+13435423000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000020 cmd=WriteReq
+13435423000: system.zipobj: [PortB] Data size: expected=16, actual=8
+13435423000: system.zipobj: [PortB] Creating TaskItem: offset=0x20, data_size=8
+13435423000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 13435425000, size now: 1
+13435423000: system.zipobj: [ScheduleInput] Scheduling event at tick 13435425000, current=13435423000
+13435423000: system.zipobj: [ScheduleInput] Aligned to tick 13435425000
+13435423000: system.zipobj: [ScheduleInput] Event scheduled successfully
+13435423000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000020:21000027]
+13435425000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000020:21000027]
+13435425000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000020:21000027] (dropping response)
+13435425000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 13435425000
+13435425000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+13435425000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+13435425000: system.zipobj: [ProcessInput] Creating DMA: offset=0x20, dest=0x10000020, size=8
+13435425000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 13435427000
+13435425000: system.zipobj: [ScheduleOutput] Event scheduled at tick 13435427000
+13435425000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000020:21000027]
+13435425000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000020:21000027] (dropping response)
+13435427000: system.zipobj: === ENTER ProcessOutput at 13435427000 ===
+13435427000: system.zipobj: OutputBuffer: size=1, firstReady=13435427000, hasReady=1
+13435427000: system.zipobj: OutputPort blocked: 0
+13435427000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 13435427000
+13435427000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+13435427000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000020:10000027]
+13435427000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000020:10000027]
+13435427000: system.zipobj.output_port: [OutputPort] send succeeded
+13435448000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000020:10000027]
+13435448000: system.zipobj: [DMA RESP] WriteResp [10000020:10000027]
+13435530000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000028:2100002f] UC (size=8 addr=0x21000028)
+13435530000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 13435531000, inputBuffer size=<bad format>u/<bad format>u
+13435530000: system.dc: Scheduled nextInputEvent at 13435531000
+13435530000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000028:2100002f] UC
+13435531000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000028:2100002f] UC
+13435531000: system.dc: processNextInputEvent at tick 13435531000
+13435531000: system.dc: Processing TaskItem: addr=0x21000028 size=<bad format>u
+13435531000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 13435532000
+13435531000: system.dc: scheduleNextOutputEvent: when=13435532000, actual=13435532000, curTick=13435531000
+13435531000: system.dc: Scheduled nextOutputEvent at 13435532000
+13435532000: system.dc: === ENTER processNextOutputEvent at 13435532000 ===
+13435532000: system.dc: Output buffers: A(size=<bad format>u, ready=13435532000), B(size=<bad format>u, ready=13435532000)
+13435532000: system.dc: Output ports blocked: A=0, B=0
+13435532000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+13435532000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000028:2100002f]
+13435532000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000028:2100002f]
+13435532000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000028 cmd=WriteReq
+13435532000: system.zipobj: [PortA] Write request received, data discarded
+13435532000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000028:2100002f]
+13435532000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000028:2100002f]
+13435532000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000028:2100002f]
+13435532000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000028 cmd=WriteReq
+13435532000: system.zipobj: [PortB] Data size: expected=16, actual=8
+13435532000: system.zipobj: [PortB] Creating TaskItem: offset=0x28, data_size=8
+13435532000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 13435534000, size now: 1
+13435532000: system.zipobj: [ScheduleInput] Scheduling event at tick 13435534000, current=13435532000
+13435532000: system.zipobj: [ScheduleInput] Aligned to tick 13435534000
+13435532000: system.zipobj: [ScheduleInput] Event scheduled successfully
+13435532000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000028:2100002f]
+13435534000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000028:2100002f]
+13435534000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000028:2100002f] (dropping response)
+13435534000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 13435534000
+13435534000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+13435534000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+13435534000: system.zipobj: [ProcessInput] Creating DMA: offset=0x28, dest=0x10000028, size=8
+13435534000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 13435536000
+13435534000: system.zipobj: [ScheduleOutput] Event scheduled at tick 13435536000
+13435534000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000028:2100002f]
+13435534000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000028:2100002f] (dropping response)
+13435536000: system.zipobj: === ENTER ProcessOutput at 13435536000 ===
+13435536000: system.zipobj: OutputBuffer: size=1, firstReady=13435536000, hasReady=1
+13435536000: system.zipobj: OutputPort blocked: 0
+13435536000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 13435536000
+13435536000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+13435536000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000028:1000002f]
+13435536000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000028:1000002f]
+13435536000: system.zipobj.output_port: [OutputPort] send succeeded
+13435557000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000028:1000002f]
+13435557000: system.zipobj: [DMA RESP] WriteResp [10000028:1000002f]
+Waiting for packet 2 processing...
+Packet 2 completed.
+Sending Packet 3:
+  Addr=0x0000000021000030
+  Data=0xccddeeff00112233445566778899aabb
+15800310000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000030:21000037] UC (size=8 addr=0x21000030)
+15800310000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 15800311000, inputBuffer size=<bad format>u/<bad format>u
+15800310000: system.dc: Scheduled nextInputEvent at 15800311000
+15800310000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000030:21000037] UC
+15800311000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000030:21000037] UC
+15800311000: system.dc: processNextInputEvent at tick 15800311000
+15800311000: system.dc: Processing TaskItem: addr=0x21000030 size=<bad format>u
+15800311000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 15800312000
+15800311000: system.dc: scheduleNextOutputEvent: when=15800312000, actual=15800312000, curTick=15800311000
+15800311000: system.dc: Scheduled nextOutputEvent at 15800312000
+15800312000: system.dc: === ENTER processNextOutputEvent at 15800312000 ===
+15800312000: system.dc: Output buffers: A(size=<bad format>u, ready=15800312000), B(size=<bad format>u, ready=15800312000)
+15800312000: system.dc: Output ports blocked: A=0, B=0
+15800312000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+15800312000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000030:21000037]
+15800312000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000030:21000037]
+15800312000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000030 cmd=WriteReq
+15800312000: system.zipobj: [PortA] Write request received, data discarded
+15800312000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000030:21000037]
+15800312000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000030:21000037]
+15800312000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000030:21000037]
+15800312000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000030 cmd=WriteReq
+15800312000: system.zipobj: [PortB] Data size: expected=16, actual=8
+15800312000: system.zipobj: [PortB] Creating TaskItem: offset=0x30, data_size=8
+15800312000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 15800314000, size now: 1
+15800312000: system.zipobj: [ScheduleInput] Scheduling event at tick 15800314000, current=15800312000
+15800312000: system.zipobj: [ScheduleInput] Aligned to tick 15800314000
+15800312000: system.zipobj: [ScheduleInput] Event scheduled successfully
+15800312000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000030:21000037]
+15800314000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000030:21000037]
+15800314000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000030:21000037] (dropping response)
+15800314000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 15800314000
+15800314000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+15800314000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+15800314000: system.zipobj: [ProcessInput] Creating DMA: offset=0x30, dest=0x10000030, size=8
+15800314000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 15800316000
+15800314000: system.zipobj: [ScheduleOutput] Event scheduled at tick 15800316000
+15800314000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000030:21000037]
+15800314000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000030:21000037] (dropping response)
+15800316000: system.zipobj: === ENTER ProcessOutput at 15800316000 ===
+15800316000: system.zipobj: OutputBuffer: size=1, firstReady=15800316000, hasReady=1
+15800316000: system.zipobj: OutputPort blocked: 0
+15800316000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 15800316000
+15800316000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+15800316000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000030:10000037]
+15800316000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000030:10000037]
+15800316000: system.zipobj.output_port: [OutputPort] send succeeded
+15800337000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000030:10000037]
+15800337000: system.zipobj: [DMA RESP] WriteResp [10000030:10000037]
+15800419000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000038:2100003f] UC (size=8 addr=0x21000038)
+15800419000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 15800420000, inputBuffer size=<bad format>u/<bad format>u
+15800419000: system.dc: Scheduled nextInputEvent at 15800420000
+15800419000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000038:2100003f] UC
+15800420000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000038:2100003f] UC
+15800420000: system.dc: processNextInputEvent at tick 15800420000
+15800420000: system.dc: Processing TaskItem: addr=0x21000038 size=<bad format>u
+15800420000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 15800421000
+15800420000: system.dc: scheduleNextOutputEvent: when=15800421000, actual=15800421000, curTick=15800420000
+15800420000: system.dc: Scheduled nextOutputEvent at 15800421000
+15800421000: system.dc: === ENTER processNextOutputEvent at 15800421000 ===
+15800421000: system.dc: Output buffers: A(size=<bad format>u, ready=15800421000), B(size=<bad format>u, ready=15800421000)
+15800421000: system.dc: Output ports blocked: A=0, B=0
+15800421000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+15800421000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000038:2100003f]
+15800421000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000038:2100003f]
+15800421000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000038 cmd=WriteReq
+15800421000: system.zipobj: [PortA] Write request received, data discarded
+15800421000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000038:2100003f]
+15800421000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000038:2100003f]
+15800421000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000038:2100003f]
+15800421000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000038 cmd=WriteReq
+15800421000: system.zipobj: [PortB] Data size: expected=16, actual=8
+15800421000: system.zipobj: [PortB] Creating TaskItem: offset=0x38, data_size=8
+15800421000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 15800423000, size now: 1
+15800421000: system.zipobj: [ScheduleInput] Scheduling event at tick 15800423000, current=15800421000
+15800421000: system.zipobj: [ScheduleInput] Aligned to tick 15800423000
+15800421000: system.zipobj: [ScheduleInput] Event scheduled successfully
+15800421000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000038:2100003f]
+15800423000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000038:2100003f]
+15800423000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000038:2100003f] (dropping response)
+15800423000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 15800423000
+15800423000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+15800423000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+15800423000: system.zipobj: [ProcessInput] Creating DMA: offset=0x38, dest=0x10000038, size=8
+15800423000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 15800425000
+15800423000: system.zipobj: [ScheduleOutput] Event scheduled at tick 15800425000
+15800423000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000038:2100003f]
+15800423000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000038:2100003f] (dropping response)
+15800425000: system.zipobj: === ENTER ProcessOutput at 15800425000 ===
+15800425000: system.zipobj: OutputBuffer: size=1, firstReady=15800425000, hasReady=1
+15800425000: system.zipobj: OutputPort blocked: 0
+15800425000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 15800425000
+15800425000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+15800425000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000038:1000003f]
+15800425000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000038:1000003f]
+15800425000: system.zipobj.output_port: [OutputPort] send succeeded
+15800446000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000038:1000003f]
+15800446000: system.zipobj: [DMA RESP] WriteResp [10000038:1000003f]
+Waiting for packet 3 processing...
+Packet 3 completed.
+Sending Packet 4:
+  Addr=0x0000000021000040
+  Data=0xddeeff00112233445566778899aabbcc
+18164691000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000040:21000047] UC (size=8 addr=0x21000040)
+18164691000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 18164692000, inputBuffer size=<bad format>u/<bad format>u
+18164691000: system.dc: Scheduled nextInputEvent at 18164692000
+18164691000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000040:21000047] UC
+18164692000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000040:21000047] UC
+18164692000: system.dc: processNextInputEvent at tick 18164692000
+18164692000: system.dc: Processing TaskItem: addr=0x21000040 size=<bad format>u
+18164692000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 18164693000
+18164692000: system.dc: scheduleNextOutputEvent: when=18164693000, actual=18164693000, curTick=18164692000
+18164692000: system.dc: Scheduled nextOutputEvent at 18164693000
+18164693000: system.dc: === ENTER processNextOutputEvent at 18164693000 ===
+18164693000: system.dc: Output buffers: A(size=<bad format>u, ready=18164693000), B(size=<bad format>u, ready=18164693000)
+18164693000: system.dc: Output ports blocked: A=0, B=0
+18164693000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+18164693000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000040:21000047]
+18164693000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000040:21000047]
+18164693000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000040 cmd=WriteReq
+18164693000: system.zipobj: [PortA] Write request received, data discarded
+18164693000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000040:21000047]
+18164693000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000040:21000047]
+18164693000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000040:21000047]
+18164693000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000040 cmd=WriteReq
+18164693000: system.zipobj: [PortB] Data size: expected=16, actual=8
+18164693000: system.zipobj: [PortB] Creating TaskItem: offset=0x40, data_size=8
+18164693000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 18164695000, size now: 1
+18164693000: system.zipobj: [ScheduleInput] Scheduling event at tick 18164695000, current=18164693000
+18164693000: system.zipobj: [ScheduleInput] Aligned to tick 18164695000
+18164693000: system.zipobj: [ScheduleInput] Event scheduled successfully
+18164693000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000040:21000047]
+18164695000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000040:21000047]
+18164695000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000040:21000047] (dropping response)
+18164695000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 18164695000
+18164695000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+18164695000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+18164695000: system.zipobj: [ProcessInput] Creating DMA: offset=0x40, dest=0x10000040, size=8
+18164695000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 18164697000
+18164695000: system.zipobj: [ScheduleOutput] Event scheduled at tick 18164697000
+18164695000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000040:21000047]
+18164695000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000040:21000047] (dropping response)
+18164697000: system.zipobj: === ENTER ProcessOutput at 18164697000 ===
+18164697000: system.zipobj: OutputBuffer: size=1, firstReady=18164697000, hasReady=1
+18164697000: system.zipobj: OutputPort blocked: 0
+18164697000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 18164697000
+18164697000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+18164697000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000040:10000047]
+18164697000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000040:10000047]
+18164697000: system.zipobj.output_port: [OutputPort] send succeeded
+18164718000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000040:10000047]
+18164718000: system.zipobj: [DMA RESP] WriteResp [10000040:10000047]
+18164800000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000048:2100004f] UC (size=8 addr=0x21000048)
+18164800000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 18164801000, inputBuffer size=<bad format>u/<bad format>u
+18164800000: system.dc: Scheduled nextInputEvent at 18164801000
+18164800000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000048:2100004f] UC
+18164801000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000048:2100004f] UC
+18164801000: system.dc: processNextInputEvent at tick 18164801000
+18164801000: system.dc: Processing TaskItem: addr=0x21000048 size=<bad format>u
+18164801000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 18164802000
+18164801000: system.dc: scheduleNextOutputEvent: when=18164802000, actual=18164802000, curTick=18164801000
+18164801000: system.dc: Scheduled nextOutputEvent at 18164802000
+18164802000: system.dc: === ENTER processNextOutputEvent at 18164802000 ===
+18164802000: system.dc: Output buffers: A(size=<bad format>u, ready=18164802000), B(size=<bad format>u, ready=18164802000)
+18164802000: system.dc: Output ports blocked: A=0, B=0
+18164802000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+18164802000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000048:2100004f]
+18164802000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000048:2100004f]
+18164802000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000048 cmd=WriteReq
+18164802000: system.zipobj: [PortA] Write request received, data discarded
+18164802000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000048:2100004f]
+18164802000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000048:2100004f]
+18164802000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000048:2100004f]
+18164802000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000048 cmd=WriteReq
+18164802000: system.zipobj: [PortB] Data size: expected=16, actual=8
+18164802000: system.zipobj: [PortB] Creating TaskItem: offset=0x48, data_size=8
+18164802000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 18164804000, size now: 1
+18164802000: system.zipobj: [ScheduleInput] Scheduling event at tick 18164804000, current=18164802000
+18164802000: system.zipobj: [ScheduleInput] Aligned to tick 18164804000
+18164802000: system.zipobj: [ScheduleInput] Event scheduled successfully
+18164802000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000048:2100004f]
+18164804000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000048:2100004f]
+18164804000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000048:2100004f] (dropping response)
+18164804000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 18164804000
+18164804000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+18164804000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+18164804000: system.zipobj: [ProcessInput] Creating DMA: offset=0x48, dest=0x10000048, size=8
+18164804000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 18164806000
+18164804000: system.zipobj: [ScheduleOutput] Event scheduled at tick 18164806000
+18164804000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000048:2100004f]
+18164804000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000048:2100004f] (dropping response)
+18164806000: system.zipobj: === ENTER ProcessOutput at 18164806000 ===
+18164806000: system.zipobj: OutputBuffer: size=1, firstReady=18164806000, hasReady=1
+18164806000: system.zipobj: OutputPort blocked: 0
+18164806000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 18164806000
+18164806000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+18164806000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000048:1000004f]
+18164806000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000048:1000004f]
+18164806000: system.zipobj.output_port: [OutputPort] send succeeded
+18164827000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000048:1000004f]
+18164827000: system.zipobj: [DMA RESP] WriteResp [10000048:1000004f]
+Waiting for packet 4 processing...
+Packet 4 completed.
+Sending Packet 5:
+  Addr=0x0000000021000050
+  Data=0xeeff00112233445566778899aabbccdd
+20529199000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000050:21000057] UC (size=8 addr=0x21000050)
+20529199000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 20529200000, inputBuffer size=<bad format>u/<bad format>u
+20529199000: system.dc: Scheduled nextInputEvent at 20529200000
+20529199000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000050:21000057] UC
+20529200000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000050:21000057] UC
+20529200000: system.dc: processNextInputEvent at tick 20529200000
+20529200000: system.dc: Processing TaskItem: addr=0x21000050 size=<bad format>u
+20529200000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 20529201000
+20529200000: system.dc: scheduleNextOutputEvent: when=20529201000, actual=20529201000, curTick=20529200000
+20529200000: system.dc: Scheduled nextOutputEvent at 20529201000
+20529201000: system.dc: === ENTER processNextOutputEvent at 20529201000 ===
+20529201000: system.dc: Output buffers: A(size=<bad format>u, ready=20529201000), B(size=<bad format>u, ready=20529201000)
+20529201000: system.dc: Output ports blocked: A=0, B=0
+20529201000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+20529201000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000050:21000057]
+20529201000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000050:21000057]
+20529201000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000050 cmd=WriteReq
+20529201000: system.zipobj: [PortA] Write request received, data discarded
+20529201000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000050:21000057]
+20529201000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000050:21000057]
+20529201000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000050:21000057]
+20529201000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000050 cmd=WriteReq
+20529201000: system.zipobj: [PortB] Data size: expected=16, actual=8
+20529201000: system.zipobj: [PortB] Creating TaskItem: offset=0x50, data_size=8
+20529201000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 20529203000, size now: 1
+20529201000: system.zipobj: [ScheduleInput] Scheduling event at tick 20529203000, current=20529201000
+20529201000: system.zipobj: [ScheduleInput] Aligned to tick 20529203000
+20529201000: system.zipobj: [ScheduleInput] Event scheduled successfully
+20529201000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000050:21000057]
+20529203000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000050:21000057]
+20529203000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000050:21000057] (dropping response)
+20529203000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 20529203000
+20529203000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+20529203000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+20529203000: system.zipobj: [ProcessInput] Creating DMA: offset=0x50, dest=0x10000050, size=8
+20529203000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 20529205000
+20529203000: system.zipobj: [ScheduleOutput] Event scheduled at tick 20529205000
+20529203000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000050:21000057]
+20529203000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000050:21000057] (dropping response)
+20529205000: system.zipobj: === ENTER ProcessOutput at 20529205000 ===
+20529205000: system.zipobj: OutputBuffer: size=1, firstReady=20529205000, hasReady=1
+20529205000: system.zipobj: OutputPort blocked: 0
+20529205000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 20529205000
+20529205000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+20529205000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000050:10000057]
+20529205000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000050:10000057]
+20529205000: system.zipobj.output_port: [OutputPort] send succeeded
+20529226000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000050:10000057]
+20529226000: system.zipobj: [DMA RESP] WriteResp [10000050:10000057]
+20529308000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000058:2100005f] UC (size=8 addr=0x21000058)
+20529308000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 20529309000, inputBuffer size=<bad format>u/<bad format>u
+20529308000: system.dc: Scheduled nextInputEvent at 20529309000
+20529308000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000058:2100005f] UC
+20529309000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000058:2100005f] UC
+20529309000: system.dc: processNextInputEvent at tick 20529309000
+20529309000: system.dc: Processing TaskItem: addr=0x21000058 size=<bad format>u
+20529309000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 20529310000
+20529309000: system.dc: scheduleNextOutputEvent: when=20529310000, actual=20529310000, curTick=20529309000
+20529309000: system.dc: Scheduled nextOutputEvent at 20529310000
+20529310000: system.dc: === ENTER processNextOutputEvent at 20529310000 ===
+20529310000: system.dc: Output buffers: A(size=<bad format>u, ready=20529310000), B(size=<bad format>u, ready=20529310000)
+20529310000: system.dc: Output ports blocked: A=0, B=0
+20529310000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+20529310000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000058:2100005f]
+20529310000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000058:2100005f]
+20529310000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000058 cmd=WriteReq
+20529310000: system.zipobj: [PortA] Write request received, data discarded
+20529310000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000058:2100005f]
+20529310000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000058:2100005f]
+20529310000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000058:2100005f]
+20529310000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000058 cmd=WriteReq
+20529310000: system.zipobj: [PortB] Data size: expected=16, actual=8
+20529310000: system.zipobj: [PortB] Creating TaskItem: offset=0x58, data_size=8
+20529310000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 20529312000, size now: 1
+20529310000: system.zipobj: [ScheduleInput] Scheduling event at tick 20529312000, current=20529310000
+20529310000: system.zipobj: [ScheduleInput] Aligned to tick 20529312000
+20529310000: system.zipobj: [ScheduleInput] Event scheduled successfully
+20529310000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000058:2100005f]
+20529312000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000058:2100005f]
+20529312000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000058:2100005f] (dropping response)
+20529312000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 20529312000
+20529312000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+20529312000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+20529312000: system.zipobj: [ProcessInput] Creating DMA: offset=0x58, dest=0x10000058, size=8
+20529312000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 20529314000
+20529312000: system.zipobj: [ScheduleOutput] Event scheduled at tick 20529314000
+20529312000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000058:2100005f]
+20529312000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000058:2100005f] (dropping response)
+20529314000: system.zipobj: === ENTER ProcessOutput at 20529314000 ===
+20529314000: system.zipobj: OutputBuffer: size=1, firstReady=20529314000, hasReady=1
+20529314000: system.zipobj: OutputPort blocked: 0
+20529314000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 20529314000
+20529314000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+20529314000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000058:1000005f]
+20529314000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000058:1000005f]
+20529314000: system.zipobj.output_port: [OutputPort] send succeeded
+20529335000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000058:1000005f]
+20529335000: system.zipobj: [DMA RESP] WriteResp [10000058:1000005f]
+Waiting for packet 5 processing...
+Packet 5 completed.
+Sending Packet 6:
+  Addr=0x0000000021000060
+  Data=0xff00112233445566778899aabbccddee
+22893765000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000060:21000067] UC (size=8 addr=0x21000060)
+22893765000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 22893766000, inputBuffer size=<bad format>u/<bad format>u
+22893765000: system.dc: Scheduled nextInputEvent at 22893766000
+22893765000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000060:21000067] UC
+22893766000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000060:21000067] UC
+22893766000: system.dc: processNextInputEvent at tick 22893766000
+22893766000: system.dc: Processing TaskItem: addr=0x21000060 size=<bad format>u
+22893766000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 22893767000
+22893766000: system.dc: scheduleNextOutputEvent: when=22893767000, actual=22893767000, curTick=22893766000
+22893766000: system.dc: Scheduled nextOutputEvent at 22893767000
+22893767000: system.dc: === ENTER processNextOutputEvent at 22893767000 ===
+22893767000: system.dc: Output buffers: A(size=<bad format>u, ready=22893767000), B(size=<bad format>u, ready=22893767000)
+22893767000: system.dc: Output ports blocked: A=0, B=0
+22893767000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+22893767000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000060:21000067]
+22893767000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000060:21000067]
+22893767000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000060 cmd=WriteReq
+22893767000: system.zipobj: [PortA] Write request received, data discarded
+22893767000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000060:21000067]
+22893767000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000060:21000067]
+22893767000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000060:21000067]
+22893767000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000060 cmd=WriteReq
+22893767000: system.zipobj: [PortB] Data size: expected=16, actual=8
+22893767000: system.zipobj: [PortB] Creating TaskItem: offset=0x60, data_size=8
+22893767000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 22893769000, size now: 1
+22893767000: system.zipobj: [ScheduleInput] Scheduling event at tick 22893769000, current=22893767000
+22893767000: system.zipobj: [ScheduleInput] Aligned to tick 22893769000
+22893767000: system.zipobj: [ScheduleInput] Event scheduled successfully
+22893767000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000060:21000067]
+22893769000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000060:21000067]
+22893769000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000060:21000067] (dropping response)
+22893769000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 22893769000
+22893769000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+22893769000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+22893769000: system.zipobj: [ProcessInput] Creating DMA: offset=0x60, dest=0x10000060, size=8
+22893769000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 22893771000
+22893769000: system.zipobj: [ScheduleOutput] Event scheduled at tick 22893771000
+22893769000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000060:21000067]
+22893769000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000060:21000067] (dropping response)
+22893771000: system.zipobj: === ENTER ProcessOutput at 22893771000 ===
+22893771000: system.zipobj: OutputBuffer: size=1, firstReady=22893771000, hasReady=1
+22893771000: system.zipobj: OutputPort blocked: 0
+22893771000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 22893771000
+22893771000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+22893771000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000060:10000067]
+22893771000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000060:10000067]
+22893771000: system.zipobj.output_port: [OutputPort] send succeeded
+22893792000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000060:10000067]
+22893792000: system.zipobj: [DMA RESP] WriteResp [10000060:10000067]
+22893874000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000068:2100006f] UC (size=8 addr=0x21000068)
+22893874000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 22893875000, inputBuffer size=<bad format>u/<bad format>u
+22893874000: system.dc: Scheduled nextInputEvent at 22893875000
+22893874000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000068:2100006f] UC
+22893875000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000068:2100006f] UC
+22893875000: system.dc: processNextInputEvent at tick 22893875000
+22893875000: system.dc: Processing TaskItem: addr=0x21000068 size=<bad format>u
+22893875000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 22893876000
+22893875000: system.dc: scheduleNextOutputEvent: when=22893876000, actual=22893876000, curTick=22893875000
+22893875000: system.dc: Scheduled nextOutputEvent at 22893876000
+22893876000: system.dc: === ENTER processNextOutputEvent at 22893876000 ===
+22893876000: system.dc: Output buffers: A(size=<bad format>u, ready=22893876000), B(size=<bad format>u, ready=22893876000)
+22893876000: system.dc: Output ports blocked: A=0, B=0
+22893876000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+22893876000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000068:2100006f]
+22893876000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000068:2100006f]
+22893876000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000068 cmd=WriteReq
+22893876000: system.zipobj: [PortA] Write request received, data discarded
+22893876000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000068:2100006f]
+22893876000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000068:2100006f]
+22893876000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000068:2100006f]
+22893876000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000068 cmd=WriteReq
+22893876000: system.zipobj: [PortB] Data size: expected=16, actual=8
+22893876000: system.zipobj: [PortB] Creating TaskItem: offset=0x68, data_size=8
+22893876000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 22893878000, size now: 1
+22893876000: system.zipobj: [ScheduleInput] Scheduling event at tick 22893878000, current=22893876000
+22893876000: system.zipobj: [ScheduleInput] Aligned to tick 22893878000
+22893876000: system.zipobj: [ScheduleInput] Event scheduled successfully
+22893876000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000068:2100006f]
+22893878000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000068:2100006f]
+22893878000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000068:2100006f] (dropping response)
+22893878000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 22893878000
+22893878000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+22893878000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+22893878000: system.zipobj: [ProcessInput] Creating DMA: offset=0x68, dest=0x10000068, size=8
+22893878000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 22893880000
+22893878000: system.zipobj: [ScheduleOutput] Event scheduled at tick 22893880000
+22893878000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000068:2100006f]
+22893878000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000068:2100006f] (dropping response)
+22893880000: system.zipobj: === ENTER ProcessOutput at 22893880000 ===
+22893880000: system.zipobj: OutputBuffer: size=1, firstReady=22893880000, hasReady=1
+22893880000: system.zipobj: OutputPort blocked: 0
+22893880000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 22893880000
+22893880000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+22893880000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000068:1000006f]
+22893880000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000068:1000006f]
+22893880000: system.zipobj.output_port: [OutputPort] send succeeded
+22893901000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000068:1000006f]
+22893901000: system.zipobj: [DMA RESP] WriteResp [10000068:1000006f]
+Waiting for packet 6 processing...
+Packet 6 completed.
+Sending Packet 7:
+  Addr=0x0000000021000070
+  Data=0x00112233445566778899aabbccddeeff
+25261421000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000070:21000077] UC (size=8 addr=0x21000070)
+25261421000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 25261422000, inputBuffer size=<bad format>u/<bad format>u
+25261421000: system.dc: Scheduled nextInputEvent at 25261422000
+25261421000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000070:21000077] UC
+25261422000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000070:21000077] UC
+25261422000: system.dc: processNextInputEvent at tick 25261422000
+25261422000: system.dc: Processing TaskItem: addr=0x21000070 size=<bad format>u
+25261422000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 25261423000
+25261422000: system.dc: scheduleNextOutputEvent: when=25261423000, actual=25261423000, curTick=25261422000
+25261422000: system.dc: Scheduled nextOutputEvent at 25261423000
+25261423000: system.dc: === ENTER processNextOutputEvent at 25261423000 ===
+25261423000: system.dc: Output buffers: A(size=<bad format>u, ready=25261423000), B(size=<bad format>u, ready=25261423000)
+25261423000: system.dc: Output ports blocked: A=0, B=0
+25261423000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+25261423000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000070:21000077]
+25261423000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000070:21000077]
+25261423000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000070 cmd=WriteReq
+25261423000: system.zipobj: [PortA] Write request received, data discarded
+25261423000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000070:21000077]
+25261423000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000070:21000077]
+25261423000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000070:21000077]
+25261423000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000070 cmd=WriteReq
+25261423000: system.zipobj: [PortB] Data size: expected=16, actual=8
+25261423000: system.zipobj: [PortB] Creating TaskItem: offset=0x70, data_size=8
+25261423000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 25261425000, size now: 1
+25261423000: system.zipobj: [ScheduleInput] Scheduling event at tick 25261425000, current=25261423000
+25261423000: system.zipobj: [ScheduleInput] Aligned to tick 25261425000
+25261423000: system.zipobj: [ScheduleInput] Event scheduled successfully
+25261423000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000070:21000077]
+25261425000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000070:21000077]
+25261425000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000070:21000077] (dropping response)
+25261425000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 25261425000
+25261425000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+25261425000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+25261425000: system.zipobj: [ProcessInput] Creating DMA: offset=0x70, dest=0x10000070, size=8
+25261425000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 25261427000
+25261425000: system.zipobj: [ScheduleOutput] Event scheduled at tick 25261427000
+25261425000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000070:21000077]
+25261425000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000070:21000077] (dropping response)
+25261427000: system.zipobj: === ENTER ProcessOutput at 25261427000 ===
+25261427000: system.zipobj: OutputBuffer: size=1, firstReady=25261427000, hasReady=1
+25261427000: system.zipobj: OutputPort blocked: 0
+25261427000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 25261427000
+25261427000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+25261427000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000070:10000077]
+25261427000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000070:10000077]
+25261427000: system.zipobj.output_port: [OutputPort] send succeeded
+25261448000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000070:10000077]
+25261448000: system.zipobj: [DMA RESP] WriteResp [10000070:10000077]
+25261530000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000078:2100007f] UC (size=8 addr=0x21000078)
+25261530000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 25261531000, inputBuffer size=<bad format>u/<bad format>u
+25261530000: system.dc: Scheduled nextInputEvent at 25261531000
+25261530000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000078:2100007f] UC
+25261531000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000078:2100007f] UC
+25261531000: system.dc: processNextInputEvent at tick 25261531000
+25261531000: system.dc: Processing TaskItem: addr=0x21000078 size=<bad format>u
+25261531000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 25261532000
+25261531000: system.dc: scheduleNextOutputEvent: when=25261532000, actual=25261532000, curTick=25261531000
+25261531000: system.dc: Scheduled nextOutputEvent at 25261532000
+25261532000: system.dc: === ENTER processNextOutputEvent at 25261532000 ===
+25261532000: system.dc: Output buffers: A(size=<bad format>u, ready=25261532000), B(size=<bad format>u, ready=25261532000)
+25261532000: system.dc: Output ports blocked: A=0, B=0
+25261532000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+25261532000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000078:2100007f]
+25261532000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000078:2100007f]
+25261532000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000078 cmd=WriteReq
+25261532000: system.zipobj: [PortA] Write request received, data discarded
+25261532000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000078:2100007f]
+25261532000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000078:2100007f]
+25261532000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000078:2100007f]
+25261532000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000078 cmd=WriteReq
+25261532000: system.zipobj: [PortB] Data size: expected=16, actual=8
+25261532000: system.zipobj: [PortB] Creating TaskItem: offset=0x78, data_size=8
+25261532000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 25261534000, size now: 1
+25261532000: system.zipobj: [ScheduleInput] Scheduling event at tick 25261534000, current=25261532000
+25261532000: system.zipobj: [ScheduleInput] Aligned to tick 25261534000
+25261532000: system.zipobj: [ScheduleInput] Event scheduled successfully
+25261532000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000078:2100007f]
+25261534000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000078:2100007f]
+25261534000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000078:2100007f] (dropping response)
+25261534000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 25261534000
+25261534000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+25261534000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+25261534000: system.zipobj: [ProcessInput] Creating DMA: offset=0x78, dest=0x10000078, size=8
+25261534000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 25261536000
+25261534000: system.zipobj: [ScheduleOutput] Event scheduled at tick 25261536000
+25261534000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000078:2100007f]
+25261534000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000078:2100007f] (dropping response)
+25261536000: system.zipobj: === ENTER ProcessOutput at 25261536000 ===
+25261536000: system.zipobj: OutputBuffer: size=1, firstReady=25261536000, hasReady=1
+25261536000: system.zipobj: OutputPort blocked: 0
+25261536000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 25261536000
+25261536000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+25261536000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000078:1000007f]
+25261536000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000078:1000007f]
+25261536000: system.zipobj.output_port: [OutputPort] send succeeded
+25261557000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000078:1000007f]
+25261557000: system.zipobj: [DMA RESP] WriteResp [10000078:1000007f]
+Waiting for packet 7 processing...
+Packet 7 completed.
+Sending Packet 8:
+  Addr=0x0000000021000080
+  Data=0x112233445566778899aabbccddeeff00
+27626280000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000080:21000087] UC (size=8 addr=0x21000080)
+27626280000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 27626281000, inputBuffer size=<bad format>u/<bad format>u
+27626280000: system.dc: Scheduled nextInputEvent at 27626281000
+27626280000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000080:21000087] UC
+27626281000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000080:21000087] UC
+27626281000: system.dc: processNextInputEvent at tick 27626281000
+27626281000: system.dc: Processing TaskItem: addr=0x21000080 size=<bad format>u
+27626281000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 27626282000
+27626281000: system.dc: scheduleNextOutputEvent: when=27626282000, actual=27626282000, curTick=27626281000
+27626281000: system.dc: Scheduled nextOutputEvent at 27626282000
+27626282000: system.dc: === ENTER processNextOutputEvent at 27626282000 ===
+27626282000: system.dc: Output buffers: A(size=<bad format>u, ready=27626282000), B(size=<bad format>u, ready=27626282000)
+27626282000: system.dc: Output ports blocked: A=0, B=0
+27626282000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+27626282000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000080:21000087]
+27626282000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000080:21000087]
+27626282000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000080 cmd=WriteReq
+27626282000: system.zipobj: [PortA] Write request received, data discarded
+27626282000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000080:21000087]
+27626282000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000080:21000087]
+27626282000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000080:21000087]
+27626282000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000080 cmd=WriteReq
+27626282000: system.zipobj: [PortB] Data size: expected=16, actual=8
+27626282000: system.zipobj: [PortB] Creating TaskItem: offset=0x80, data_size=8
+27626282000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 27626284000, size now: 1
+27626282000: system.zipobj: [ScheduleInput] Scheduling event at tick 27626284000, current=27626282000
+27626282000: system.zipobj: [ScheduleInput] Aligned to tick 27626284000
+27626282000: system.zipobj: [ScheduleInput] Event scheduled successfully
+27626282000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000080:21000087]
+27626284000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000080:21000087]
+27626284000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000080:21000087] (dropping response)
+27626284000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 27626284000
+27626284000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+27626284000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+27626284000: system.zipobj: [ProcessInput] Creating DMA: offset=0x80, dest=0x10000080, size=8
+27626284000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 27626286000
+27626284000: system.zipobj: [ScheduleOutput] Event scheduled at tick 27626286000
+27626284000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000080:21000087]
+27626284000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000080:21000087] (dropping response)
+27626286000: system.zipobj: === ENTER ProcessOutput at 27626286000 ===
+27626286000: system.zipobj: OutputBuffer: size=1, firstReady=27626286000, hasReady=1
+27626286000: system.zipobj: OutputPort blocked: 0
+27626286000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 27626286000
+27626286000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+27626286000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000080:10000087]
+27626286000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000080:10000087]
+27626286000: system.zipobj.output_port: [OutputPort] send succeeded
+27626307000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000080:10000087]
+27626307000: system.zipobj: [DMA RESP] WriteResp [10000080:10000087]
+27626467000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000088:2100008f] UC (size=8 addr=0x21000088)
+27626467000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 27626468000, inputBuffer size=<bad format>u/<bad format>u
+27626467000: system.dc: Scheduled nextInputEvent at 27626468000
+27626467000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000088:2100008f] UC
+27626468000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000088:2100008f] UC
+27626468000: system.dc: processNextInputEvent at tick 27626468000
+27626468000: system.dc: Processing TaskItem: addr=0x21000088 size=<bad format>u
+27626468000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 27626469000
+27626468000: system.dc: scheduleNextOutputEvent: when=27626469000, actual=27626469000, curTick=27626468000
+27626468000: system.dc: Scheduled nextOutputEvent at 27626469000
+27626469000: system.dc: === ENTER processNextOutputEvent at 27626469000 ===
+27626469000: system.dc: Output buffers: A(size=<bad format>u, ready=27626469000), B(size=<bad format>u, ready=27626469000)
+27626469000: system.dc: Output ports blocked: A=0, B=0
+27626469000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+27626469000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000088:2100008f]
+27626469000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000088:2100008f]
+27626469000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000088 cmd=WriteReq
+27626469000: system.zipobj: [PortA] Write request received, data discarded
+27626469000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000088:2100008f]
+27626469000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000088:2100008f]
+27626469000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000088:2100008f]
+27626469000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000088 cmd=WriteReq
+27626469000: system.zipobj: [PortB] Data size: expected=16, actual=8
+27626469000: system.zipobj: [PortB] Creating TaskItem: offset=0x88, data_size=8
+27626469000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 27626471000, size now: 1
+27626469000: system.zipobj: [ScheduleInput] Scheduling event at tick 27626471000, current=27626469000
+27626469000: system.zipobj: [ScheduleInput] Aligned to tick 27626471000
+27626469000: system.zipobj: [ScheduleInput] Event scheduled successfully
+27626469000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000088:2100008f]
+27626471000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000088:2100008f]
+27626471000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000088:2100008f] (dropping response)
+27626471000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 27626471000
+27626471000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+27626471000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+27626471000: system.zipobj: [ProcessInput] Creating DMA: offset=0x88, dest=0x10000088, size=8
+27626471000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 27626473000
+27626471000: system.zipobj: [ScheduleOutput] Event scheduled at tick 27626473000
+27626471000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000088:2100008f]
+27626471000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000088:2100008f] (dropping response)
+27626473000: system.zipobj: === ENTER ProcessOutput at 27626473000 ===
+27626473000: system.zipobj: OutputBuffer: size=1, firstReady=27626473000, hasReady=1
+27626473000: system.zipobj: OutputPort blocked: 0
+27626473000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 27626473000
+27626473000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+27626473000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000088:1000008f]
+27626473000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000088:1000008f]
+27626473000: system.zipobj.output_port: [OutputPort] send succeeded
+27626494000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000088:1000008f]
+27626494000: system.zipobj: [DMA RESP] WriteResp [10000088:1000008f]
+Waiting for packet 8 processing...
+Packet 8 completed.
+Sending Packet 9:
+  Addr=0x0000000021000090
+  Data=0x2233445566778899aabbccddeeff0011
+29990247000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000090:21000097] UC (size=8 addr=0x21000090)
+29990247000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 29990248000, inputBuffer size=<bad format>u/<bad format>u
+29990247000: system.dc: Scheduled nextInputEvent at 29990248000
+29990247000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000090:21000097] UC
+29990248000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000090:21000097] UC
+29990248000: system.dc: processNextInputEvent at tick 29990248000
+29990248000: system.dc: Processing TaskItem: addr=0x21000090 size=<bad format>u
+29990248000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 29990249000
+29990248000: system.dc: scheduleNextOutputEvent: when=29990249000, actual=29990249000, curTick=29990248000
+29990248000: system.dc: Scheduled nextOutputEvent at 29990249000
+29990249000: system.dc: === ENTER processNextOutputEvent at 29990249000 ===
+29990249000: system.dc: Output buffers: A(size=<bad format>u, ready=29990249000), B(size=<bad format>u, ready=29990249000)
+29990249000: system.dc: Output ports blocked: A=0, B=0
+29990249000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+29990249000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000090:21000097]
+29990249000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000090:21000097]
+29990249000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000090 cmd=WriteReq
+29990249000: system.zipobj: [PortA] Write request received, data discarded
+29990249000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000090:21000097]
+29990249000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000090:21000097]
+29990249000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000090:21000097]
+29990249000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000090 cmd=WriteReq
+29990249000: system.zipobj: [PortB] Data size: expected=16, actual=8
+29990249000: system.zipobj: [PortB] Creating TaskItem: offset=0x90, data_size=8
+29990249000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 29990251000, size now: 1
+29990249000: system.zipobj: [ScheduleInput] Scheduling event at tick 29990251000, current=29990249000
+29990249000: system.zipobj: [ScheduleInput] Aligned to tick 29990251000
+29990249000: system.zipobj: [ScheduleInput] Event scheduled successfully
+29990249000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000090:21000097]
+29990251000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000090:21000097]
+29990251000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000090:21000097] (dropping response)
+29990251000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 29990251000
+29990251000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+29990251000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+29990251000: system.zipobj: [ProcessInput] Creating DMA: offset=0x90, dest=0x10000090, size=8
+29990251000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 29990253000
+29990251000: system.zipobj: [ScheduleOutput] Event scheduled at tick 29990253000
+29990251000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000090:21000097]
+29990251000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000090:21000097] (dropping response)
+29990253000: system.zipobj: === ENTER ProcessOutput at 29990253000 ===
+29990253000: system.zipobj: OutputBuffer: size=1, firstReady=29990253000, hasReady=1
+29990253000: system.zipobj: OutputPort blocked: 0
+29990253000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 29990253000
+29990253000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+29990253000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000090:10000097]
+29990253000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000090:10000097]
+29990253000: system.zipobj.output_port: [OutputPort] send succeeded
+29990274000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000090:10000097]
+29990274000: system.zipobj: [DMA RESP] WriteResp [10000090:10000097]
+29990356000: system.dc.input_port: system.dc.input_port: recvTimingReq: WriteReq [21000098:2100009f] UC (size=8 addr=0x21000098)
+29990356000: system.dc.input_port: system.dc.input_port: enqueued TaskItem, ready at 29990357000, inputBuffer size=<bad format>u/<bad format>u
+29990356000: system.dc: Scheduled nextInputEvent at 29990357000
+29990356000: system.dc.input_port: system.dc.input_port: Converted to response: WriteResp [21000098:2100009f] UC
+29990357000: system.dc.input_port: system.dc.input_port: Firing scheduled response: WriteResp [21000098:2100009f] UC
+29990357000: system.dc: processNextInputEvent at tick 29990357000
+29990357000: system.dc: Processing TaskItem: addr=0x21000098 size=<bad format>u
+29990357000: system.dc: Pushed to output buffers (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u), ready at 29990358000
+29990357000: system.dc: scheduleNextOutputEvent: when=29990358000, actual=29990358000, curTick=29990357000
+29990357000: system.dc: Scheduled nextOutputEvent at 29990358000
+29990358000: system.dc: === ENTER processNextOutputEvent at 29990358000 ===
+29990358000: system.dc: Output buffers: A(size=<bad format>u, ready=29990358000), B(size=<bad format>u, ready=29990358000)
+29990358000: system.dc: Output ports blocked: A=0, B=0
+29990358000: system.dc: Sending packets to both output ports (A:<bad format>u/<bad format>u, B:<bad format>u/<bad format>u)
+29990358000: system.dc.output_port_a: system.dc.output_port_a: forwarding pkt: WriteReq [21000098:2100009f]
+29990358000: system.zipobj.input_port_a: system.zipobj.input_port_a: recvTimingReq: WriteReq [21000098:2100009f]
+29990358000: system.zipobj: [PortA] recvTimingReqA: size=8 addr=0x21000098 cmd=WriteReq
+29990358000: system.zipobj: [PortA] Write request received, data discarded
+29990358000: system.zipobj.input_port_a: system.zipobj.input_port_a: Owner processed request, scheduling response: WriteResp [21000098:2100009f]
+29990358000: system.dc.output_port_b: system.dc.output_port_b: forwarding pkt: WriteReq [21000098:2100009f]
+29990358000: system.zipobj.input_port_b: system.zipobj.input_port_b: recvTimingReq: WriteReq [21000098:2100009f]
+29990358000: system.zipobj: [PortB] recvTimingReqB: size=8 addr=0x21000098 cmd=WriteReq
+29990358000: system.zipobj: [PortB] Data size: expected=16, actual=8
+29990358000: system.zipobj: [PortB] Creating TaskItem: offset=0x98, data_size=8
+29990358000: system.zipobj: [PortB] Pushed to inputBuffer, ready at tick 29990360000, size now: 1
+29990358000: system.zipobj: [ScheduleInput] Scheduling event at tick 29990360000, current=29990358000
+29990358000: system.zipobj: [ScheduleInput] Aligned to tick 29990360000
+29990358000: system.zipobj: [ScheduleInput] Event scheduled successfully
+29990358000: system.zipobj.input_port_b: system.zipobj.input_port_b: Owner processed request, scheduling response: WriteResp [21000098:2100009f]
+29990360000: system.zipobj.input_port_b: system.zipobj.input_port_b: Firing scheduled response: WriteResp [21000098:2100009f]
+29990360000: system.dc.output_port_b: system.dc.output_port_b: recvTimingResp: WriteResp [21000098:2100009f] (dropping response)
+29990360000: system.zipobj: [ProcessInput] EVENT TRIGGERED at tick 29990360000
+29990360000: system.zipobj: [ProcessInput] inputBuffer: empty=0, hasReady=1
+29990360000: system.zipobj: [ProcessInput] Processing task, outputBuffer size=0/64
+29990360000: system.zipobj: [ProcessInput] Creating DMA: offset=0x98, dest=0x10000098, size=8
+29990360000: system.zipobj: [ProcessInput] DMA packet pushed to outputBuffer, ready at 29990362000
+29990360000: system.zipobj: [ScheduleOutput] Event scheduled at tick 29990362000
+29990360000: system.zipobj.input_port_a: system.zipobj.input_port_a: Firing scheduled response: WriteResp [21000098:2100009f]
+29990360000: system.dc.output_port_a: system.dc.output_port_a: recvTimingResp: WriteResp [21000098:2100009f] (dropping response)
+29990362000: system.zipobj: === ENTER ProcessOutput at 29990362000 ===
+29990362000: system.zipobj: OutputBuffer: size=1, firstReady=29990362000, hasReady=1
+29990362000: system.zipobj: OutputPort blocked: 0
+29990362000: system.zipobj: [ProcessOutput] EVENT TRIGGERED at tick 29990362000
+29990362000: system.zipobj: [ProcessOutput] outputBuffer: empty=0, hasReady=1
+29990362000: system.zipobj: [ProcessOutput] Sending packet: WriteReq [10000098:1000009f]
+29990362000: system.zipobj.output_port: [OutputPort] sendPacket: WriteReq [10000098:1000009f]
+29990362000: system.zipobj.output_port: [OutputPort] send succeeded
+29990383000: system.zipobj.output_port: system.zipobj.output_port: recvTimingResp: WriteResp [10000098:1000009f]
+29990383000: system.zipobj: [DMA RESP] WriteResp [10000098:1000009f]
+Waiting for packet 9 processing...
+Packet 9 completed.
+All 10 packets sent successfully.
+Test completed successfully.
+模拟结束: exiting with last active thread context
+=== ZipObject 验证测试完成 ===
