@@ -1,0 +1,9 @@
+Import("*")
+
+SimObject("ZipObject.py", sim_objects=["ZipObject"])
+
+Source("zip_object.cc")
+
+DebugFlag("ZipObject")
+
+

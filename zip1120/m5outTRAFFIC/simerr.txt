@@ -1,0 +1,3 @@
+src/mem/dram_interface.cc:690: warn: DRAM device capacity (8192 Mbytes) does not match the address range assigned (4096 Mbytes)
+src/mem/coherent_xbar.cc:140: warn: CoherentXBar system.membus has no snooping ports attached!
+src/base/random.hh:201: warn: FP random numbers are not uniformly distributed.
